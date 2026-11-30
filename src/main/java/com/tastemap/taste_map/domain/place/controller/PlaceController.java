@@ -7,6 +7,7 @@ import com.tastemap.taste_map.domain.place.dto.PlaceResponseDto;
 import com.tastemap.taste_map.domain.place.service.PlaceService;
 import lombok.RequiredArgsConstructor;
 import org.springframework.http.ResponseEntity;
+import org.springframework.security.oauth2.core.user.OAuth2User;
 import org.springframework.web.bind.annotation.*;
 
 import java.util.List;
@@ -20,8 +21,8 @@ public class PlaceController {
     private final MemberRepository memberRepository;
 
     //TODO: 카카오 로그인 구현 후 교체
-    private Member getCurrentMember() {
-        return memberRepository.findById(1L)
+    private Member getCurrentMember(OAuth2User principal) {
+        return memberRepository.findByKakaoId(principal.getName())
                 .orElseThrow(() -> new IllegalArgumentException("회원을 찾을 수 없습니다."));
     }
 
