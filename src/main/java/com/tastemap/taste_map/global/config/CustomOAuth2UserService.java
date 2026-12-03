@@ -27,7 +27,7 @@ public class CustomOAuth2UserService extends DefaultOAuth2UserService {
         Map<String, Object> kakaoAccount = (Map<String, Object>) attributes.get("kakao_account");
         Map<String, Object> profile = (Map<String, Object>) kakaoAccount.get("profile");
 
-        String kakaoId = String.valueOf(attributes.get("id"));
+        Long kakaoId = ((Number) attributes.get("id")).longValue();
         String nickname = (String) profile.get("nickname");
         String profileImage = (String) profile.get("profile_image_url");
 
