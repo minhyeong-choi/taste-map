@@ -1,8 +1,8 @@
 spring:
   datasource:
     url: jdbc:postgresql://localhost:5432/tastemap
-    username: postgres
-    password: postgres
+    username: tastemap
+    password: ${DB_PASSWORD}
     driver-class-name: org.postgresql.Driver
   security:
     oauth2:
@@ -45,10 +45,16 @@ spring:
     multipart:
       max-file-size: 10MB
       max-request-size: 10MB
-  logging:
-    level:
-      org.springframework.security: DEBUG
+
+logging:
+  level:
+    org.springframework.security: DEBUG
 
 server:
   port: 8080
 
+kakao:
+  map:
+    # 지도 SDK용 JavaScript 키.
+    # 값은 환경변수 KAKAO_MAP_JS_KEY 에서 읽고, 없으면 빈 문자열.
+    js-key: ${KAKAO_MAP_JS_KEY:}
