@@ -1,0 +1,49 @@
+<!DOCTYPE html>
+<html lang="ko" xmlns:th="http://www.thymeleaf.org">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title th:text="${place.name} + ' - 맛있을지도'">맛집 상세 - 맛있을지도</title>
+    <link rel="stylesheet" th:href="@{/css/main.css}">
+</head>
+<body>
+<header class="header">
+    <a th:href="@{/}" class="logo">🍜 맛있을지도</a>
+</header>
+
+<main class="container narrow">
+    <a th:href="@{/}" class="back-link">← 목록으로</a>
+
+    <article class="panel detail">
+        <span class="category" th:if="${place.category}" th:text="${place.category}">한식</span>
+        <h1 th:text="${place.name}">가게 이름</h1>
+        <p class="address" th:text="${place.address}">주소</p>
+        <!-- 좌표가 있을 때만 지도 표시.
+            th:data-lat 은 data-lat="37.5..." 속성을 만들어 주고, JS 에서 el.dataset.lat 으로 읽어요. -->
+        <div id="detail-map" class="map map-detail"
+             th:if="${place.latitude != null and place.longitude != null}"
+             th:data-lat="${place.latitude}" th:data-lng="${place.longitude}"></div>
+        <p class="rating" th:if="${place.rating}" th:text="'★ ' + ${place.rating}">★ 5</p>
+
+        <p class="memo" th:if="${place.memo}" th:text="${place.memo}">메모</p>
+
+        <div class="meta">
+            <span th:text="${place.isPublic} ? '공개' : '비공개'">비공개</span>
+            <span th:text="${#temporals.format(place.createdAt, 'yyyy.MM.dd')} + ' 등록'">2026.12.03 등록</span>
+        </div>
+
+        <div class="detail-actions" th:if="${isOwner}">
+            <a th:href="@{/places/{id}/edit(id=${place.id})}" class="btn-secondary">수정</a>
+            <form th:action="@{/places/{id}/delete(id=${place.id})}" method="post"
+                  onsubmit="return confirm('정말 삭제할까요?');">
+                <button type="submit" class="btn-danger">삭제</button>
+            </form>
+        </div>
+    </article>
+</main>
+<th:block th:replace="~{fragments/kakao-map :: sdk}"></th:block>
+<script>
+    kakao.maps.load(initDetailMap);
+</script>
+</body>
+</html>

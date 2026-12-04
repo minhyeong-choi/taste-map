@@ -9,6 +9,7 @@ import java.time.LocalDateTime;
 @Getter
 public class PlaceResponseDto {
     private Long id;
+    private Long memberId;
     private String name;
     private String address;
     private Double latitude;
@@ -21,6 +22,7 @@ public class PlaceResponseDto {
 
     public PlaceResponseDto(Place place) {
         this.id = place.getId();
+        this.memberId = place.getMember().getId();
         this.name = place.getName();
         this.address = place.getAddress();
         this.latitude = place.getLatitude();

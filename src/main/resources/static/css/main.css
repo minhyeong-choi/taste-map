@@ -1,0 +1,84 @@
+* { box-sizing: border-box; margin: 0; padding: 0; }
+body { font-family: -apple-system, "Apple SD Gothic Neo", "Noto Sans KR", sans-serif; background: #f7f7f5; color: #222; }
+.header { display: flex; justify-content: space-between; align-items: center; padding: 16px 32px; background: #fff; border-bottom: 1px solid #eee; }
+.logo { font-size: 20px; font-weight: 700; color: #222; text-decoration: none; }
+.btn-logout { border: 1px solid #ddd; background: #fff; padding: 6px 14px; border-radius: 6px; cursor: pointer; }
+.container { max-width: 960px; margin: 40px auto; padding: 0 20px; }
+.intro { text-align: center; padding: 80px 0; }
+.intro h1 { font-size: 36px; margin-bottom: 16px; }
+.intro p { color: #666; margin-bottom: 32px; }
+.btn-kakao { display: inline-block; background: #FEE500; color: rgba(0,0,0,.85); padding: 14px 32px; border-radius: 12px; font-weight: 600; text-decoration: none; }
+.btn-kakao:hover { filter: brightness(.95); }
+h2 { margin-bottom: 24px; }
+.empty { color: #888; padding: 40px 0; text-align: center; }
+.card-list { display: grid; grid-template-columns: repeat(auto-fill, minmax(260px, 1fr)); gap: 16px; }
+.card { background: #fff; border-radius: 12px; padding: 20px; box-shadow: 0 1px 4px rgba(0,0,0,.06); }
+.card h3 { margin: 8px 0 4px; }
+.category { font-size: 12px; background: #ffefe0; color: #d9480f; padding: 2px 8px; border-radius: 10px; }
+.address { color: #666; font-size: 14px; }
+.rating { color: #f59f00; margin-top: 8px; }
+.memo { margin-top: 8px; font-size: 14px; color: #444; }
+.badge { display: inline-block; margin-top: 12px; font-size: 12px; color: #888; }
+/* ===== 버튼 ===== */
+.btn-primary { display: inline-block; background: #d9480f; color: #fff; border: none; padding: 10px 18px; border-radius: 8px; font-size: 14px; font-weight: 600; text-decoration: none; cursor: pointer; }
+.btn-primary:hover { filter: brightness(.93); }
+.btn-secondary { display: inline-block; background: #fff; color: #333; border: 1px solid #ddd; padding: 10px 18px; border-radius: 8px; font-size: 14px; text-decoration: none; cursor: pointer; }
+.btn-secondary:hover { background: #f8f8f8; }
+.btn-danger { background: #fff; color: #e03131; border: 1px solid #ffc9c9; padding: 10px 18px; border-radius: 8px; font-size: 14px; cursor: pointer; }
+.btn-danger:hover { background: #fff5f5; }
+
+/* ===== 메인: 제목 + 등록 버튼, 클릭 가능한 카드 ===== */
+.section-head { display: flex; justify-content: space-between; align-items: center; margin-bottom: 24px; gap: 12px; }
+.section-head h2 { margin-bottom: 0; }
+a.card { display: block; color: inherit; text-decoration: none; transition: transform .15s, box-shadow .15s; }
+a.card:hover { transform: translateY(-2px); box-shadow: 0 4px 14px rgba(0,0,0,.08); }
+
+/* ===== 공통 레이아웃 ===== */
+.container.narrow { max-width: 560px; }
+.panel { background: #fff; border-radius: 12px; padding: 28px; box-shadow: 0 1px 4px rgba(0,0,0,.06); }
+.back-link { display: inline-block; margin-bottom: 16px; color: #666; font-size: 14px; text-decoration: none; }
+.back-link:hover { color: #222; }
+
+/* ===== 폼 ===== */
+.field { margin-bottom: 18px; }
+.field > label { display: block; font-size: 14px; font-weight: 600; margin-bottom: 6px; }
+.field input[type="text"], .field select, .field textarea { width: 100%; padding: 10px 12px; border: 1px solid #ddd; border-radius: 8px; font-size: 15px; font-family: inherit; background: #fff; }
+.field input[type="text"]:focus, .field select:focus, .field textarea:focus { outline: none; border-color: #d9480f; }
+.field textarea { min-height: 110px; resize: vertical; }
+.field .input-error { border-color: #e03131; }
+.field-row { display: grid; grid-template-columns: 1fr 1fr; gap: 12px; }
+.checkbox-label { display: flex; align-items: center; gap: 8px; font-size: 14px; cursor: pointer; }
+.error { color: #e03131; font-size: 13px; margin-top: 4px; }
+.form-actions { display: flex; justify-content: flex-end; gap: 8px; margin-top: 24px; }
+
+/* ===== 상세 ===== */
+.detail h1 { font-size: 28px; margin: 10px 0 6px; }
+.detail .rating { font-size: 18px; }
+.detail .memo { white-space: pre-line; margin-top: 20px; padding-top: 20px; border-top: 1px solid #f0f0f0; font-size: 15px; line-height: 1.6; color: #333; }
+.meta { display: flex; gap: 12px; margin-top: 20px; font-size: 13px; color: #888; }
+.detail-actions { display: flex; justify-content: flex-end; gap: 8px; margin-top: 24px; padding-top: 20px; border-top: 1px solid #f0f0f0; }
+
+/* ===== 지도 ===== */
+/* 카카오맵은 "들어갈 div 의 크기"에 맞춰 그려져요. 높이가 0이면 아무것도 안 보이니 꼭 지정! */
+.map { width: 100%; border-radius: 12px; overflow: hidden; border: 1px solid #eee; }
+.map-main { height: 360px; margin-bottom: 24px; }
+.map-picker { height: 280px; margin-top: 8px; }
+.map-detail { height: 240px; margin-top: 16px; }
+
+/* 등록/수정: 검색칸 + 결과 목록 */
+.search-row { display: flex; gap: 8px; }
+.search-row input { flex: 1; }
+.search-row .btn-secondary { white-space: nowrap; padding: 10px 14px; }
+.search-results { list-style: none; margin-top: 6px; }
+.search-results:empty { display: none; }   /* 결과 없을 땐 공간 차지 안 함 */
+.search-results li { border-bottom: 1px solid #f0f0f0; }
+.search-results button { width: 100%; text-align: left; background: none; border: none; padding: 8px 4px; cursor: pointer; font-family: inherit; }
+.search-results button:hover { background: #fff6ef; }
+.search-results strong { display: block; font-size: 14px; }
+.search-results span { font-size: 12px; color: #888; }
+.search-results .empty-result { padding: 8px 4px; font-size: 13px; color: #888; }
+.hint { font-size: 12px; color: #888; margin-top: 6px; }
+
+/* 메인: 마커 말풍선 */
+.map-info { padding: 8px 12px; font-size: 13px; white-space: nowrap; }
+.map-info a { color: #d9480f; font-weight: 600; text-decoration: none; }
