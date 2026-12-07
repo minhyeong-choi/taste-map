@@ -56,7 +56,8 @@
                 <label for="category">카테고리</label>
                 <select th:field="*{category}">
                     <option value="">선택 안 함</option>
-                    <option th:each="c : ${ {'한식', '중식', '일식', '양식', '카페', '술집', '기타'} }"
+                    <!-- 하드코딩 목록 대신 CategoryModelAdvice 가 넣어 준 ${categories} 사용 -->
+                    <option th:each="c : ${categories}"
                             th:value="${c}" th:text="${c}">한식</option>
                 </select>
             </div>
@@ -82,6 +83,9 @@
                 <input type="checkbox" th:field="*{isPublic}">
                 다른 사람에게 공개
             </label>
+            <!-- 공개하면 어디에 보이는지 알려 주는 안내 문구.
+                 .hint 스타일은 카카오맵 가이드 때 만들어 둔 걸 재사용해요. -->
+            <p class="hint">공개하면 메인의 '모두의 맛집' 탭에서 다른 사람도 볼 수 있어요.</p>
         </div>
 
         <div class="form-actions">

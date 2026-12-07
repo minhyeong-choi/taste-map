@@ -12,7 +12,8 @@
 </header>
 
 <main class="container narrow">
-    <a th:href="@{/}" class="back-link">← 목록으로</a>
+    <!-- 남의 맛집은 '모두의 맛집' 탭에서 들어왔을 테니 그쪽으로 돌려보냄 -->
+    <a th:href="${isOwner} ? @{/} : @{/(tab='public')}" class="back-link">← 목록으로</a>
 
     <article class="panel detail">
         <span class="category" th:if="${place.category}" th:text="${place.category}">한식</span>
@@ -28,7 +29,9 @@
         <p class="memo" th:if="${place.memo}" th:text="${place.memo}">메모</p>
 
         <div class="meta">
-            <span th:text="${place.isPublic} ? '공개' : '비공개'">비공개</span>
+            <!-- 내 맛집이면 공개 여부, 남의 맛집이면 작성자 닉네임 -->
+            <span th:if="${isOwner}" th:text="${place.isPublic} ? '공개' : '비공개'">비공개</span>
+            <span th:unless="${isOwner}" th:text="${place.nickname} + '님의 맛집'">OO님의 맛집</span>
             <span th:text="${#temporals.format(place.createdAt, 'yyyy.MM.dd')} + ' 등록'">2026.12.03 등록</span>
         </div>
 

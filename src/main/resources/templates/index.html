@@ -30,9 +30,46 @@
             <a th:href="@{/places/new}" class="btn-primary">+ 맛집 등록</a>
         </div>
 
-        <p th:if="${#lists.isEmpty(places)}" class="empty">아직 등록한 맛집이 없어요.</p>
+        <!-- ===== 탭 =====
+             @{/(tab='public', keyword=${keyword}, ...)} 는 /?tab=public&keyword=... 주소를 만들어 줘요.
+             탭을 바꿔도 검색어를 유지해서 "카페"를 내 맛집 → 모두의 맛집에서 이어서 볼 수 있게 함.
+             th:classappend : 조건이 참이면 class 에 'active' 를 덧붙임 (밑줄 강조) -->
+        <nav class="tabs">
+            <a th:href="@{/(tab='my', keyword=${keyword}, category=${category})}"
+               th:classappend="${tab == 'my'} ? 'active'">내 맛집</a>
+            <a th:href="@{/(tab='public', keyword=${keyword}, category=${category})}"
+               th:classappend="${tab == 'public'} ? 'active'">모두의 맛집</a>
+        </nav>
 
-        <!-- 맛집이 하나라도 있을 때만 지도 표시 -->
+        <!-- ===== 검색바 =====
+             method="get" : 검색은 조회라서 GET. 제출하면 /?tab=...&keyword=...&category=... 로 이동.
+             name 속성이 곧 @RequestParam 이름이에요 (tab / keyword / category). -->
+        <form class="search-bar" th:action="@{/}" method="get">
+            <!-- 지금 보고 있는 탭 안에서 검색하도록 탭 값도 같이 보냄 -->
+            <input type="hidden" name="tab" th:value="${tab}">
+            <input type="search" name="keyword" th:value="${keyword}" placeholder="가게 이름으로 검색">
+            <select name="category">
+                <option value="">전체 카테고리</option>
+                <!-- th:selected : 검색 후 화면이 다시 그려질 때 고른 카테고리를 유지 -->
+                <option th:each="c : ${categories}" th:value="${c}" th:text="${c}"
+                        th:selected="${c == category}">한식</option>
+            </select>
+            <button type="submit" class="btn-primary">검색</button>
+            <!-- 검색 중일 때만 '초기화' 노출: 탭은 유지하고 조건만 지움 -->
+            <a th:if="${searching}" th:href="@{/(tab=${tab})}" class="btn-secondary">초기화</a>
+        </form>
+
+        <p class="result-count" th:if="${searching}"
+           th:text="|검색 결과 ${#lists.size(places)}개|">검색 결과 3개</p>
+
+        <!-- 빈 화면 문구: "검색했는데 없음" 과 "원래 없음" 을 구분해서 안내 -->
+        <p th:if="${#lists.isEmpty(places)}" class="empty"
+           th:text="${searching} ? '조건에 맞는 맛집이 없어요.'
+                    : (${tab == 'public'} ? '아직 공개된 맛집이 없어요.' : '아직 등록한 맛집이 없어요.')">
+            아직 등록한 맛집이 없어요.
+        </p>
+
+        <!-- 지도/카드는 기존과 동일한 구조라 initPlacesMap() 이 검색 결과만 마커로 찍어 줘요 -->
         <div id="places-map" class="map map-main" th:unless="${#lists.isEmpty(places)}"></div>
         <div class="card-list" th:unless="${#lists.isEmpty(places)}">
             <a class="card" th:each="place : ${places}" th:href="@{/places/{id}(id=${place.id})}"
@@ -42,7 +79,18 @@
                 <p class="address" th:text="${place.address}">주소</p>
                 <p class="rating" th:if="${place.rating}" th:text="'★ ' + ${place.rating}">★ 5</p>
                 <p class="memo" th:if="${place.memo}" th:text="${place.memo}">메모</p>
-                <span class="badge" th:text="${place.isPublic} ? '공개' : '비공개'">비공개</span>
+
+                <!-- 내 맛집 탭: 공개/비공개 여부를 보여줌 -->
+                <span class="badge" th:if="${tab == 'my'}"
+                      th:text="${place.isPublic} ? '공개' : '비공개'">비공개</span>
+
+                <!-- 모두의 맛집 탭: 전부 공개라 공개 여부 대신 "누구 맛집인지" 표시.
+                     SpEL 의 == 는 Long 끼리도 값으로 비교해 줘요. -->
+                <span class="author" th:if="${tab == 'public'}"
+                      th:classappend="${place.memberId == memberId} ? 'mine'"
+                      th:text="${place.memberId == memberId} ? '내 맛집' : ${place.nickname} + '님의 맛집'">
+                    OO님의 맛집
+                </span>
             </a>
         </div>
     </section>

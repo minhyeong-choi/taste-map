@@ -66,5 +66,15 @@ public class PlaceService {
 
         placeRepository.delete(place);
     }
-}
 
+    public List<PlaceResponseDto> searchMyPlaces (Member member, String keyword, String category) {
+        return placeRepository.searchMyPlaces(member, keyword, category)
+                .stream().map(PlaceResponseDto::new).toList();
+    }
+
+    public List<PlaceResponseDto> searchPublicPlaces (String keyword, String category) {
+        return placeRepository.searchPublicPlaces(keyword, category)
+                .stream().map(PlaceResponseDto::new).toList();
+    }
+
+}

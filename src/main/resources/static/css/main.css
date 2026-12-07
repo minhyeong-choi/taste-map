@@ -82,3 +82,29 @@ a.card:hover { transform: translateY(-2px); box-shadow: 0 4px 14px rgba(0,0,0,.0
 /* 메인: 마커 말풍선 */
 .map-info { padding: 8px 12px; font-size: 13px; white-space: nowrap; }
 .map-info a { color: #d9480f; font-weight: 600; text-decoration: none; }
+
+/* ===== 메인: 탭 ===== */
+.tabs { display: flex; gap: 4px; border-bottom: 1px solid #eee; margin-bottom: 16px; }
+/* margin-bottom: -1px → 선택된 탭의 밑줄이 회색 경계선 위에 겹쳐 보이게 */
+.tabs a { padding: 10px 16px; color: #888; font-weight: 600; text-decoration: none; border-bottom: 2px solid transparent; margin-bottom: -1px; }
+.tabs a:hover { color: #222; }
+.tabs a.active { color: #d9480f; border-bottom-color: #d9480f; }
+
+/* ===== 메인: 검색바 ===== */
+.search-bar { display: flex; gap: 8px; margin-bottom: 16px; }
+/* min-width: 0 → flex 안의 input 이 좁은 화면에서 부모 밖으로 삐져나가지 않게 */
+.search-bar input { flex: 1; min-width: 0; padding: 10px 12px; border: 1px solid #ddd; border-radius: 8px; font-size: 15px; font-family: inherit; }
+.search-bar select { padding: 10px 12px; border: 1px solid #ddd; border-radius: 8px; font-size: 14px; font-family: inherit; background: #fff; }
+.search-bar input:focus, .search-bar select:focus { outline: none; border-color: #d9480f; }
+.search-bar .btn-primary, .search-bar .btn-secondary { white-space: nowrap; }
+.result-count { font-size: 13px; color: #888; margin-bottom: 12px; }
+
+/* 모바일: 검색칸은 한 줄 전체, 드롭다운/버튼은 다음 줄로 */
+@media (max-width: 560px) {
+    .search-bar { flex-wrap: wrap; }
+    .search-bar input { flex-basis: 100%; }
+}
+
+/* ===== 카드: 작성자 표시 (모두의 맛집 탭) ===== */
+.author { display: inline-block; margin-top: 12px; font-size: 12px; color: #888; }
+.author.mine { color: #d9480f; font-weight: 600; }   /* 공개 목록 속 내 맛집은 눈에 띄게 */
