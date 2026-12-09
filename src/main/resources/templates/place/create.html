@@ -15,7 +15,7 @@
     <a th:href="@{/}" class="back-link">← 목록으로</a>
     <h2>맛집 등록</h2>
 
-    <form class="panel" th:action="@{/places/new}" th:object="${form}" method="post">
+    <form class="panel" th:action="@{/places/new}" th:object="${form}" method="post" enctype="multipart/form-data">
 
         <div class="field">
             <label for="name">가게 이름 *</label>
@@ -78,6 +78,23 @@
             <textarea th:field="*{memo}" placeholder="어떤 메뉴가 맛있었나요?"></textarea>
         </div>
 
+        <!-- ===== 사진 ===== -->
+        <div class="field">
+            <label for="images">사진</label>
+            <!-- name="images"   : 컨트롤러의 @RequestParam("images") 와 이름이 같아야 해요
+                 multiple        : 여러 장 선택 가능 (Cmd/Shift 누르고 클릭)
+                 accept          : 파일 선택 창에서 사진만 보이게 (서버 검사는 FileStorage 가 따로 해요)
+                 data-max        : JS(photo-upload.js)가 장수 경고에 쓰는 값 -->
+            <input type="file" id="images" name="images" multiple
+                   accept="image/jpeg,image/png,image/gif,image/webp"
+                   data-max="5">
+            <p class="hint">최대 5장, 한 장에 10MB 까지. 첫 번째 사진이 대표 사진이 돼요.</p>
+            <!-- 서버에서 온 사진 오류 (7단계 catch, 8단계 flash) -->
+            <p class="error" th:if="${imageError}" th:text="${imageError}">사진 오류</p>
+            <!-- 고른 사진 미리보기가 그려질 자리 (JS 가 채움) -->
+            <div id="image-preview" class="photo-preview"></div>
+        </div>
+
         <div class="field">
             <label class="checkbox-label">
                 <input type="checkbox" th:field="*{isPublic}">
@@ -96,9 +113,10 @@
 </main>
 <!-- SDK + place-map.js 불러오기 (4단계 조각) -->
 <th:block th:replace="~{fragments/kakao-map :: sdk}"></th:block>
+<script th:src="@{/js/photo-upload.js}"></script>
 <script>
-    // SDK 준비가 끝나면 위치 선택기 시작
     kakao.maps.load(initPlacePicker);
+    initPhotoPreview();   // 추가 (지도와 상관없어서 kakao.maps.load 밖에서 바로 호출)
 </script>
 </body>
 </html>

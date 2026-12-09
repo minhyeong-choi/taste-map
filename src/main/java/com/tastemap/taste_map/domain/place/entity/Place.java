@@ -6,6 +6,10 @@ import com.tastemap.taste_map.global.entity.BaseTimeEntity;
 import jakarta.persistence.*;
 import lombok.*;
 
+import java.util.ArrayList;
+import java.util.Collection;
+import java.util.List;
+
 @Entity
 @Getter
 @NoArgsConstructor(access = AccessLevel.PROTECTED)
@@ -41,6 +45,11 @@ public class Place extends BaseTimeEntity {
     @Builder.Default
     private Boolean isPublic = false;
 
+    @OneToMany(mappedBy = "place", cascade = CascadeType.ALL, orphanRemoval = true)
+    @OrderBy("id ASC")
+    @Builder.Default
+    private List<PlaceImage> images = new ArrayList<>();
+
     public void update(PlaceRequestDto dto) {
         this.name = dto.getName();
         this.address = dto.getAddress();
@@ -50,5 +59,23 @@ public class Place extends BaseTimeEntity {
         this.memo = dto.getMemo();
         this.rating = dto.getRating();
         this.isPublic = dto.getIsPublic();
+    }
+
+    public void addImage(String filePath, String originalName) {
+        this.images.add(PlaceImage.builder()
+                .place(this)
+                .filePath(filePath)
+                .originalName(originalName)
+                .build());
+
+    }
+
+    public List<String> removeImages(Collection<Long> imageIds) {
+        List<String> removedPaths = images.stream()
+                .filter(img -> imageIds.contains(img.getId()))
+                .map(PlaceImage::getFilePath)
+                .toList();
+        images.removeIf(img -> imageIds.contains(img.getId()));
+        return removedPaths;
     }
 }

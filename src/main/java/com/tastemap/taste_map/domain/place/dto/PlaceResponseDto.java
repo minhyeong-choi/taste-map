@@ -2,9 +2,11 @@ package com.tastemap.taste_map.domain.place.dto;
 
 import com.tastemap.taste_map.domain.member.entity.Member;
 import com.tastemap.taste_map.domain.place.entity.Place;
+import com.tastemap.taste_map.domain.place.entity.PlaceImage;
 import lombok.Getter;
 
 import java.time.LocalDateTime;
+import java.util.List;
 
 @Getter
 public class PlaceResponseDto {
@@ -20,6 +22,8 @@ public class PlaceResponseDto {
     private Integer rating;
     private Boolean isPublic;
     private LocalDateTime createdAt;
+    private List<PlaceImageResponseDto> images;
+    private String thumbnailUrl;
 
     public PlaceResponseDto(Place place) {
         this.id = place.getId();
@@ -34,5 +38,10 @@ public class PlaceResponseDto {
         this.rating = place.getRating();
         this.isPublic = place.getIsPublic();
         this.createdAt = place.getCreatedAt();
+        this.images = place.getImages().stream()
+                .map(PlaceImageResponseDto::new)
+                .toList();
+        // 첫 번째 사진(가장 먼저 올린 사진)을 대표 사진으로
+        this.thumbnailUrl = images.isEmpty() ? null : images.get(0).getUrl();
     }
 }

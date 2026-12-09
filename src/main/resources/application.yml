@@ -32,6 +32,8 @@ spring:
       hibernate:
         format_sql: true
         dialect: org.hibernate.dialect.PostgreSQLDialect
+        # LAZY 연관(맛집의 사진 목록)을 IN (...) 으로 묶어서 가져와 N+1 방지
+        default_batch_fetch_size: 100
 
   data:
     redis:
@@ -43,8 +45,10 @@ spring:
 
   servlet:
     multipart:
+      # 파일 "한 장"의 최대 크기
       max-file-size: 10MB
-      max-request-size: 10MB
+      # 요청 "전체"(글자 + 사진 여러 장)의 최대 크기 (10MB x 5장)
+      max-request-size: 50MB
 
 logging:
   level:
@@ -52,9 +56,16 @@ logging:
 
 server:
   port: 8080
+  tomcat:
+    # 용량 초과 요청도 끝까지 읽어서 "연결이 재설정됨" 대신 에러 처리가 되게 (UploadExceptionAdvice 와 세트)
+    max-swallow-size: -1
 
 kakao:
   map:
     # 지도 SDK용 JavaScript 키.
     # 값은 환경변수 KAKAO_MAP_JS_KEY 에서 읽고, 없으면 빈 문자열.
     js-key: ${KAKAO_MAP_JS_KEY:}
+
+file:
+  # 업로드한 사진을 저장할 폴더. 환경변수 FILE_UPLOAD_DIR 이 없으면 홈 폴더/taste-map-uploads
+  upload-dir: ${FILE_UPLOAD_DIR:${user.home}/taste-map-uploads}
